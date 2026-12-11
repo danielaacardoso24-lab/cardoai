@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 const navigation = [{ to: '/', label: 'Conversar', icon: MessageSquare }, { to: '/modos', label: 'Modos de IA', icon: Layers2 }, { to: '/historico', label: 'Histórico', icon: History }] as const;
 export function AppShell({ children }: { children: ReactNode }) {
  const { pathname } = useLocation();
- const { mode, setMode, dark, setDark, setDraft, setPreview, notice, setNotice } = useCardo();
+ const { mode, setMode, dark, setDark, setDraft, setPreview, notice, setNotice, setMessages, setConversationId } = useCardo();
  const [open, setOpen] = useState(false); const [modeOpen, setModeOpen] = useState(false); const [ready, setReady] = useState(false);
  useEffect(() => { setReady(true); }, []);
  useEffect(() => { setOpen(false); setModeOpen(false); }, [pathname]);
@@ -16,7 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   {open && <button className="sidebar-backdrop" aria-label="Fechar navegação" onClick={() => setOpen(false)}/>}
   <aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
    <div className="sidebar-brand"><Link to="/" aria-label="Cardo.AI — início"><Brand/></Link><button className="icon-button sidebar-close" aria-label="Recolher navegação" onClick={() => setOpen(false)}><PanelLeftClose size={18}/></button></div>
-   <Link to="/" className="new-chat" onClick={() => { setDraft(''); setPreview(''); setNotice('Uma nova conversa está pronta.'); }}><Plus size={19}/>Nova conversa<span className="key-hint">↗</span></Link>
+   <Link to="/" className="new-chat" onClick={() => { setDraft(''); setPreview(''); setMessages([]); setConversationId(null); setNotice('Uma nova conversa está pronta.'); }}><Plus size={19}/>Nova conversa<span className="key-hint">↗</span></Link>
    <div className="nav-caption">SEU ESPAÇO</div>
    <nav aria-label="Navegação principal">{navigation.map(item => <Link key={item.to} to={item.to} className={`nav-item ${pathname === item.to ? 'active' : ''}`}><item.icon size={19}/>{item.label}{pathname === item.to && <span className="active-dot"/>}</Link>)}</nav>
    <div className="recent-heading"><span>CONVERSAS RECENTES</span><History size={14}/></div>
