@@ -1,1 +1,7 @@
 project_id = "moiyxitxvlctnqokacro"
+
+[functions.cardo-chat]
+verify_jwt = false
+
+[functions.cardo-chat]
+verify_jwt = false
