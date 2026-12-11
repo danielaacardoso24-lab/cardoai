@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Cardo.AI architecture
+- Keep the web app on TanStack Start; native Expo cannot be added in this project. Do not label web deliverables as native.
+- Shared UI and transient preview state live in src/components/cardo; route files define individual pages and metadata. This keeps navigation shareable and layout consistent.
+- Stage 1 is a clearly labeled UI preview: no simulated AI, account creation, or persisted personal data. Connect services only in their approved later stages.
+- Define brand colors in src/styles.css as semantic oklch tokens and reuse them across themes and screens.
